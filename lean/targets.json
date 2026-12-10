@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201058-CFF7-KokJacoDirectedPathCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d^+(v_j)$ denote the outdegree of $v_j$ in the infinite Jaco digraph $J_\\infty(1)$. Let $\\psi(v_j)$ be the number of distinct shortest directed paths from $v_1$ to $v_j$ in $J_j(1)$. Is the following equivalence true for every natural number $k\\ge 7$ and every nonnegative Fibonacci index $i$ satisfying $F_i<k\\le F_{i+1}$?\n\n$$\n\\bigl(d^+(v_{k-1})\\ne d^+(v_k)\\ \\land\\ d^+(v_k)\\ne d^+(v_{k+1})\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\psi(v_{k-1})\\ne\\psi(v_k)\\ \\land\\ \\psi(v_k)\\ne\\psi(v_{k+1})\\bigr).\n$$",
+          "title": "Adjacent outdegrees and shortest directed path counts in Jaco graphs",
+          "value": "The equivalence identifies when the two adjacent comparisons of actual shortest directed path counts can be decided from infinite outdegrees, including across Fibonacci distance layers."
+        },
+        "zh": {
+          "statement": "记 $d^+(v_j)$ 为顶点 $v_j$ 在无限 Jaco 有向图 $J_\\infty(1)$ 中的出度，记 $\\psi(v_j)$ 为 $J_j(1)$ 中从 $v_1$ 到 $v_j$ 的不同最短有向路径的条数。对每个自然数 $k\\ge 7$ 以及每个满足 $F_i<k\\le F_{i+1}$ 的 非负 Fibonacci 下标 $i$，下列等价关系是否成立？\n\n$$\n\\bigl(d^+(v_{k-1})\\ne d^+(v_k)\\ \\land\\ d^+(v_k)\\ne d^+(v_{k+1})\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\psi(v_{k-1})\\ne\\psi(v_k)\\ \\land\\ \\psi(v_k)\\ne\\psi(v_{k+1})\\bigr).\n$$",
+          "title": "Jaco 图的相邻出度与最短有向路径计数",
+          "value": "这个等价关系刻画了何时可借助无限图的出度判定最短有向路径数的两次相邻比较，涵盖跨越 Fibonacci 距离层的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok",
+          "Paul Fisher",
+          "Bettina Wilkens",
+          "Mokhwetha Mabula",
+          "Vivian Mukungunugwa"
+        ],
+        "locator": "arXiv:1404.1714v1, §4, Proposition 4.4 and the following open-problem list, printed and PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Kok, Fisher, Wilkens, Mabula, and Mukungunugwa posed Proposition 4.4. Trureturing proves the full equivalence in D5.S3.ConceptDynamics.GraphColoring.JacoDirectedPathCount.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+        "revision": "4571d17c46c52a064c99239581619bfe15460e3d",
+        "sha256": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376"
+      },
+      "state": "preparing",
+      "target_digest": "2fd7e7c45c115f0967e6d358883e0b7665c290f7af474d5265533b4d413cbbee"
+    }
+  }
 }
