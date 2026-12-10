@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices of $J_\\infty(1)$ are $v_1,v_2,\\ldots$. There is an arc $v_h\\to v_j$ exactly when $h<j\\le 2h-d^-(v_h)$, where $d^-(v_h)$ counts the arcs into $v_h$ from earlier labels. This rule determines the arcs recursively in increasing order of the tail label.",
+      "id": "arc-definition",
+      "lean_fragment": "def KokJacoDirectedPathCount.extendEndpoints (table : Array ℕ) (n : ℕ) : Array ℕ :=\n  let indegree := ((Finset.range n).filter fun i => 1 ≤ i ∧ n ≤ table[i]!).card\n  table.push (2 * n - indegree)\n\n/-- The table of right endpoints, with an unused entry at zero. -/\ndef KokJacoDirectedPathCount.endpointTable : ℕ → Array ℕ\n  | 0 => List.toArray [0]\n  | n + 1 => KokJacoDirectedPathCount.extendEndpoints\n      (KokJacoDirectedPathCount.endpointTable n) (n + 1)\n\n/-- The right endpoint of the arcs leaving the vertex with label n. -/\ndef KokJacoDirectedPathCount.jacoRight (n : ℕ) : ℕ :=\n  (KokJacoDirectedPathCount.endpointTable n).back!\n\n/-- The infinite order-one Jaco digraph on positive labels. -/\ndef KokJacoDirectedPathCount.directed : Quiver ℕ+ where\n  Hom a b := PLift (a.val < b.val ∧ b.val ≤ KokJacoDirectedPathCount.jacoRight a.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $J_j(1)$ is the induced directed subgraph on $v_1,\\ldots,v_j$.",
+      "id": "finite-truncation",
+      "lean_fragment": "def KokJacoDirectedPathCount.TruncatedPath (r : ℕ) (a b : ℕ+) :=\n  letI : Quiver ℕ+ := KokJacoDirectedPathCount.directed\n  {p : Quiver.Path a b // ∀ v ∈ p.vertices, v.val ≤ r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Path length is the number of arcs. Paths are distinct when their ordered arc sequences differ. Each of $\\psi(v_{k-1})$, $\\psi(v_k)$ and $\\psi(v_{k+1})$ uses the truncation ending at its own target vertex.",
+      "id": "shortest-path-cardinality",
+      "lean_fragment": "def KokJacoDirectedPathCount.Shortest (n : ℕ+) :=\n  letI : Quiver ℕ+ := KokJacoDirectedPathCount.directed\n  {p : KokJacoDirectedPathCount.TruncatedPath n.val 1 n //\n    ∀ q : KokJacoDirectedPathCount.TruncatedPath n.val 1 n, p.val.length ≤ q.val.length}\n\nnoncomputable def KokJacoDirectedPathCount.psi (n : ℕ) : ℕ :=\n  if hn : 0 < n then Nat.card (KokJacoDirectedPathCount.Shortest ⟨n, hn⟩) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d^+(v_j)$ denote the outdegree of $v_j$ in the infinite Jaco digraph $J_\\infty(1)$.",
+      "id": "infinite-outdegree",
+      "lean_fragment": "def KokJacoDirectedPathCount.outdegree (n : ℕ) : ℕ :=\n  KokJacoDirectedPathCount.jacoRight n - n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following equivalence true for every natural number $k\\ge 7$ and every nonnegative Fibonacci index $i$ satisfying $F_i<k\\le F_{i+1}$?",
+      "id": "fibonacci-and-quantifiers",
+      "lean_fragment": "∀ k : ℕ, 7 ≤ k → ∀ i : ℕ, Nat.fib i < k → k ≤ Nat.fib (i + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl(d^+(v_{k-1})\\ne d^+(v_k)\\ \\land\\ d^+(v_k)\\ne d^+(v_{k+1})\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\psi(v_{k-1})\\ne\\psi(v_k)\\ \\land\\ \\psi(v_k)\\ne\\psi(v_{k+1})\\bigr).\n$$",
+      "id": "both-directions",
+      "lean_fragment": "((outdegree (k - 1) ≠ outdegree k ∧ outdegree k ≠ outdegree (k + 1)) ↔\n      (psi (k - 1) ≠ psi k ∧ psi k ≠ psi (k + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4571d17c46c52a064c99239581619bfe15460e3d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both adjacent comparisons at every allowed label and Fibonacci bracket using actual directed path cardinalities and the recursive source graph.",
+      "credit": "Johan Kok, Paul Fisher, Bettina Wilkens, Mokhwetha Mabula and Vivian Mukungunugwa posed the question in arXiv:1404.1714v1, p. 12 (2014). Trureturing supplies the complete fixed Lean result at 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+      "motivation": "Kok and coauthors ask in Proposition 4.4 how changes in the infinite outdegree sequence correspond to changes in the number of shortest directed paths in finite order-one Jaco graphs.",
+      "statement": "Let $d^+(v_j)$ denote the outdegree of $v_j$ in the infinite Jaco digraph $J_\\infty(1)$. Let $\\psi(v_j)$ be the number of distinct shortest directed paths from $v_1$ to $v_j$ in $J_j(1)$. Is the following equivalence true for every natural number $k\\ge 7$ and every nonnegative Fibonacci index $i$ satisfying $F_i<k\\le F_{i+1}$?\n\n$$\n\\bigl(d^+(v_{k-1})\\ne d^+(v_k)\\ \\land\\ d^+(v_k)\\ne d^+(v_{k+1})\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\psi(v_{k-1})\\ne\\psi(v_k)\\ \\land\\ \\psi(v_k)\\ne\\psi(v_{k+1})\\bigr).\n$$",
+      "title": "Adjacent outdegrees and shortest directed path counts in Jaco graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标按原文递推定义有向弧，使用实际最短有向路径的基数并保留两个相邻比较、双向等价以及全部适用的自然数与 Fibonacci 区间。",
+      "credit": "原提问者为 Johan Kok、Paul Fisher、Bettina Wilkens、Mokhwetha Mabula 和 Vivian Mukungunugwa，见 2014 年 arXiv:1404.1714v1 第 12 页命题 4.4。完整 Lean 解答来自 Trureturing 的固定提交 5f1bb01d92f79c036c93b564d2a7931573620ef4。",
+      "motivation": "原文命题 4.4 询问无限一阶 Jaco 有向图出度数列的相邻变化是否与有限截断中最短有向路径条数的相邻变化完全对应。",
+      "statement": "记 $d^+(v_j)$ 为顶点 $v_j$ 在无限 Jaco 有向图 $J_\\infty(1)$ 中的出度，记 $\\psi(v_j)$ 为 $J_j(1)$ 中从 $v_1$ 到 $v_j$ 的不同最短有向路径的条数。对每个自然数 $k\\ge 7$ 以及每个满足 $F_i<k\\le F_{i+1}$ 的 非负 Fibonacci 下标 $i$，下列等价关系是否成立？\n\n$$\n\\bigl(d^+(v_{k-1})\\ne d^+(v_k)\\ \\land\\ d^+(v_k)\\ne d^+(v_{k+1})\\bigr)\n\\quad\\Longleftrightarrow\\quad\n\\bigl(\\psi(v_{k-1})\\ne\\psi(v_k)\\ \\land\\ \\psi(v_k)\\ne\\psi(v_{k+1})\\bigr).\n$$",
+      "title": "Jaco 图的相邻出度与最短有向路径计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201058-CFF7-KokJacoDirectedPathCount",
+  "review_scope": {
+    "boundary_cases": "The lower bound k=7 is included, the lower Fibonacci comparison is strict, and the upper comparison is inclusive. Every k−1 is positive and every k+1 is allowed.",
+    "correspondence": {
+      "conclusion": "Both neighboring infinite outdegrees differ from the middle outdegree if and only if both neighboring shortest-path cardinalities differ from the middle cardinality.",
+      "correspondence": "The recursive endpoint table implements the order-one arc rule, the positive-label Quiver implements exactly those arcs, and the shortest subtype and Nat.card implement the source count. The final universal implication and biconditional match the README and paper.",
+      "definitions": "Definitions 1.1, 2.1, 4.1 and 4.3 and Lemma 3.4 anchor the forward arcs, induced truncation, Fibonacci sequence, actual shortest directed paths and infinite outdegree.",
+      "hypotheses": "The proposition ranges over natural k at least seven and every natural Fibonacci index i with Fib(i)<k≤Fib(i+1). Each path count uses its own endpoint truncation.",
+      "reviewer": "site-review-iS5Tm1jD7Rlc0KDx_YZT74wuPlHDsTdwbTWhOtQe2uo",
+      "scope": "The complete original Proposition 4.4 is covered. The edge-count formula and general Jaconian cardinality are independently posed on page 12 and tracked separately.",
+      "source_statement": "The exact original open question is Proposition 4.4 on page 12 of arXiv:1404.1714v1, whose proof is marked (Conjectured) and explicitly requested in final list item 2."
+    },
+    "dependencies": "Target.lean uses Mathlib and explicit definitions. The source correspondence needs the paper’s definitions, and the fixed solution imports the registered upstream theorem with the same graph and path count.",
+    "domains": "Positive vertex labels, natural indices k and i, and natural-valued outdegree and finite path cardinalities agree with the original order-one specification.",
+    "nonvacuity": "Consecutive forward arcs give a path to every positive endpoint, and the strict label increase bounds the length and number of paths in its finite truncation. The bracket for k=7 and i=5 is nonempty.",
+    "preparer": "site-publication-4571d17c46c52a064c99239581619bfe15460e3d",
+    "reviewer": "site-review-iS5Tm1jD7Rlc0KDx_YZT74wuPlHDsTdwbTWhOtQe2uo",
+    "source_sha256": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376",
+    "target_digest": "2fd7e7c45c115f0967e6d358883e0b7665c290f7af474d5265533b4d413cbbee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok",
+      "Paul Fisher",
+      "Bettina Wilkens",
+      "Mokhwetha Mabula",
+      "Vivian Mukungunugwa"
+    ],
+    "locator": "arXiv:1404.1714v1, §4, Proposition 4.4 and the following open-problem list, printed and PDF p. 12.",
+    "path": "README.md",
+    "prior_credit": "Kok, Fisher, Wilkens, Mabula, and Mukungunugwa posed Proposition 4.4. Trureturing proves the full equivalence in D5.S3.ConceptDynamics.GraphColoring.JacoDirectedPathCount.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+    "revision": "4571d17c46c52a064c99239581619bfe15460e3d",
+    "sha256": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376"
+  },
+  "source_digest": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376",
+  "sources": {
+    "README.md": {
+      "sha256": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The endpoint and path definitions follow Trureturing's Lean formulation. -/\n\n/-- Append the right endpoint for the next positive label. -/\ndef KokJacoDirectedPathCount.extendEndpoints (table : Array ℕ) (n : ℕ) : Array ℕ :=\n  let indegree := ((Finset.range n).filter fun i => 1 ≤ i ∧ n ≤ table[i]!).card\n  table.push (2 * n - indegree)\n\n/-- The table of right endpoints, with an unused entry at zero. -/\ndef KokJacoDirectedPathCount.endpointTable : ℕ → Array ℕ\n  | 0 => List.toArray [0]\n  | n + 1 => KokJacoDirectedPathCount.extendEndpoints\n      (KokJacoDirectedPathCount.endpointTable n) (n + 1)\n\n/-- The right endpoint of the arcs leaving the vertex with label n. -/\ndef KokJacoDirectedPathCount.jacoRight (n : ℕ) : ℕ :=\n  (KokJacoDirectedPathCount.endpointTable n).back!\n\n/-- The infinite order-one Jaco digraph on positive labels. -/\ndef KokJacoDirectedPathCount.directed : Quiver ℕ+ where\n  Hom a b := PLift (a.val < b.val ∧ b.val ≤ KokJacoDirectedPathCount.jacoRight a.val)\n\n/-- Directed paths whose vertices all belong to the truncation at r. -/\ndef KokJacoDirectedPathCount.TruncatedPath (r : ℕ) (a b : ℕ+) :=\n  letI : Quiver ℕ+ := KokJacoDirectedPathCount.directed\n  {p : Quiver.Path a b // ∀ v ∈ p.vertices, v.val ≤ r}\n\n/-- Directed paths from 1 with minimum edge length in the target's truncation. -/\ndef KokJacoDirectedPathCount.Shortest (n : ℕ+) :=\n  letI : Quiver ℕ+ := KokJacoDirectedPathCount.directed\n  {p : KokJacoDirectedPathCount.TruncatedPath n.val 1 n //\n    ∀ q : KokJacoDirectedPathCount.TruncatedPath n.val 1 n, p.val.length ≤ q.val.length}\n\nnoncomputable def KokJacoDirectedPathCount.psi (n : ℕ) : ℕ :=\n  if hn : 0 < n then Nat.card (KokJacoDirectedPathCount.Shortest ⟨n, hn⟩) else 0\n\n/-- The outdegree in the infinite Jaco digraph. -/\ndef KokJacoDirectedPathCount.outdegree (n : ℕ) : ℕ :=\n  KokJacoDirectedPathCount.jacoRight n - n\n\n/-- Kok et al., Proposition 4.4. -/\ndef wishpool_target_prop : Prop :=\n  let outdegree := KokJacoDirectedPathCount.outdegree\n  let psi := KokJacoDirectedPathCount.psi\n  ∀ k : ℕ, 7 ≤ k → ∀ i : ℕ, Nat.fib i < k → k ≤ Nat.fib (i + 1) →\n    ((outdegree (k - 1) ≠ outdegree k ∧ outdegree k ≠ outdegree (k + 1)) ↔\n      (psi (k - 1) ≠ psi k ∧ psi k ≠ psi (k + 1)))\n",
+    "state": "preparing",
+    "target_digest": "2fd7e7c45c115f0967e6d358883e0b7665c290f7af474d5265533b4d413cbbee"
+  },
+  "target_id": "proposition"
+}
