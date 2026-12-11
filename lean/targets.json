@@ -24,6 +24,30 @@
           "value": "这个等价关系刻画了何时可借助无限图的出度判定最短有向路径数的两次相邻比较，涵盖跨越 Fibonacci 距离层的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound k=7 is included, the lower Fibonacci comparison is strict, and the upper comparison is inclusive. Every k−1 is positive and every k+1 is allowed.",
+        "correspondence": {
+          "conclusion": "Both neighboring infinite outdegrees differ from the middle outdegree if and only if both neighboring shortest-path cardinalities differ from the middle cardinality.",
+          "correspondence": "The recursive endpoint table implements the order-one arc rule, the positive-label Quiver implements exactly those arcs, and the shortest subtype and Nat.card implement the source count. The final universal implication and biconditional match the README and paper.",
+          "definitions": "Definitions 1.1, 2.1, 4.1 and 4.3 and Lemma 3.4 anchor the forward arcs, induced truncation, Fibonacci sequence, actual shortest directed paths and infinite outdegree.",
+          "hypotheses": "The proposition ranges over natural k at least seven and every natural Fibonacci index i with Fib(i)<k≤Fib(i+1). Each path count uses its own endpoint truncation.",
+          "reviewer": "site-review-iS5Tm1jD7Rlc0KDx_YZT74wuPlHDsTdwbTWhOtQe2uo",
+          "scope": "The complete original Proposition 4.4 is covered. The edge-count formula and general Jaconian cardinality are independently posed on page 12 and tracked separately.",
+          "source_statement": "The exact original open question is Proposition 4.4 on page 12 of arXiv:1404.1714v1, whose proof is marked (Conjectured) and explicitly requested in final list item 2."
+        },
+        "dependencies": "Target.lean uses Mathlib and explicit definitions. The source correspondence needs the paper’s definitions, and the fixed solution imports the registered upstream theorem with the same graph and path count.",
+        "domains": "Positive vertex labels, natural indices k and i, and natural-valued outdegree and finite path cardinalities agree with the original order-one specification.",
+        "evidence": {
+          "audit_sha256": "8a49f0e7a4c184a0d44288455197a803cb3ad20ff8b705a1cdb382ba3d1a37b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4dc3ef237c593f218d0f5862adc27801895361678de22333a7ef647d16f6b9c6"
+        },
+        "nonvacuity": "Consecutive forward arcs give a path to every positive endpoint, and the strict label increase bounds the length and number of paths in its finite truncation. The bracket for k=7 and i=5 is nonempty.",
+        "preparer": "site-publication-4571d17c46c52a064c99239581619bfe15460e3d",
+        "reviewer": "site-review-iS5Tm1jD7Rlc0KDx_YZT74wuPlHDsTdwbTWhOtQe2uo",
+        "source_sha256": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376",
+        "target_digest": "2fd7e7c45c115f0967e6d358883e0b7665c290f7af474d5265533b4d413cbbee"
+      },
       "source": {
         "authors": [
           "Johan Kok",
@@ -38,7 +62,7 @@
         "revision": "4571d17c46c52a064c99239581619bfe15460e3d",
         "sha256": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fd7e7c45c115f0967e6d358883e0b7665c290f7af474d5265533b4d413cbbee"
     }
   }

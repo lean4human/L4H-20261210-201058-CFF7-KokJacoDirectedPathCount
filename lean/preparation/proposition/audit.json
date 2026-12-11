@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dummy endpoint at zero is excluded by 1 ≤ i. For label one the earlier index set is empty, giving right endpoint two.",
+      "clause": "arc-definition",
+      "conclusion": "The right endpoint in jacoRight and the Hom predicate reproduce the inclusive upper limit of the source arc definition.",
+      "definitions": "At a=1, the arc endpoint is twice the tail label minus its indegree. The table counts exactly earlier positive labels with right endpoint reaching the current vertex.",
+      "dependencies": "The endpoint table depends only on smaller indices by its recursion and the range filter. No extra graph hypothesis is needed.",
+      "hypotheses": "The source restricts an arc to a strictly increasing pair. The Quiver domain is ℕ+ and the Hom predicate additionally imposes a.val < b.val.",
+      "nonvacuity": "At every positive label n the indegree is bounded by n−1. The resulting endpoint is at least n+1, so each consecutive forward arc exists.",
+      "quantifiers": "Definition 1.1 ranges over all pairs of positive vertex labels, and the endpoint table is defined for each natural index with a positive-label filter.",
+      "scope_and_credit": "This is Kok et al. Definition 1.1 restricted to order one, as required by Proposition 4.4. The implementation follows the pinned Trureturing arc encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius one, the zero-edge path from vertex one to itself stays inside the truncation. All target radii in the claim are at least six.",
+      "clause": "finite-truncation",
+      "conclusion": "The bound on every vertex and retention of original arcs represent exactly paths in the induced finite directed subgraph.",
+      "definitions": "TruncatedPath retains Quiver.Path in the original directed graph and adds a vertex membership bound. All vertices are already positive.",
+      "dependencies": "The original Quiver.Hom predicate gives edge direction and endpoint bounds. The subtype adds only the finite graph vertex restriction.",
+      "hypotheses": "The finite graph is induced by labels one through the specified radius, as prescribed by Definition 2.1. No edges are added on truncation.",
+      "nonvacuity": "Consecutive forward arcs from one to a positive target provide a path whose vertices all lie in the target truncation.",
+      "quantifiers": "For every natural truncation radius r and positive endpoints a and b, each vertex of a path is bounded above by r.",
+      "scope_and_credit": "The truncation is the finite Jaco graph of Kok et al. Definition 2.1. Its path encoding follows the fixed upstream TruncatedPath definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-edge path at n=1 is included. The auxiliary psi 0=0 extension is outside every index k−1, k and k+1 in Proposition 4.4.",
+      "clause": "shortest-path-cardinality",
+      "conclusion": "The natural number psi n counts distinct minimum-edge-length directed sequences from one to n, as required by Definition 4.3.",
+      "definitions": "Shortest is the subtype of actual paths minimizing edge length, and psi n is Nat.card of that subtype. Each arc is unique between any ordered pair.",
+      "dependencies": "The TruncatedPath subtype supplies the finite directed graph, Quiver.Path.length counts edges, and Nat.card counts the finite shortest-path subtype.",
+      "hypotheses": "The graph is order one and the path target determines its own finite truncation. A shortest path needs no chosen recurrence or designated predecessor.",
+      "nonvacuity": "Strictly increasing positive labels bound length by n−1 and give only finitely many sequences, while consecutive arcs guarantee a path exists.",
+      "quantifiers": "At each positive n the candidate path is from vertex one to n, and its edge length is compared against every path of the same truncation.",
+      "scope_and_credit": "The shortest-path count comes from Kok et al. Definition 4.3. Upstream path_count_foundations records finite positive cardinality and truncation invariance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At label one there is one outgoing arc in the infinite graph, although the finite truncation ending there has no outgoing arc.",
+      "clause": "infinite-outdegree",
+      "conclusion": "Subtracting n from the endpoint counts all outgoing arcs in the infinite graph, yielding the d-plus sequence of Proposition 4.4.",
+      "definitions": "The right endpoint bounds all outgoing head labels, starting at n+1 and ending inclusively at jacoRight n. The interval size equals jacoRight n minus n.",
+      "dependencies": "The recursive jacoRight supplies the inclusive endpoint. Nat subtraction equals ordinary interval length because the endpoint is at least n+1.",
+      "hypotheses": "The original degree relation in Lemma 3.4 applies to J∞(1). The order-one endpoint is computed with exactly the incoming-arc count of Definition 1.1.",
+      "nonvacuity": "Every positive label has a finite interval of outgoing heads and contains the following positive label, making the degree well-defined.",
+      "quantifiers": "Infinite outdegree is defined at every positive vertex label. The claim evaluates it at the three positive labels adjacent to k.",
+      "scope_and_credit": "The source outdegree is the order-one infinite sequence studied in Lemma 3.4 and Theorem 3.7. The proof uses the same degree definition upstream.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality k=Fib(i+1) is included and k=Fib(i) is excluded. At k=7 and i=5 the bracket 5<7≤8 is valid.",
+      "clause": "fibonacci-and-quantifiers",
+      "conclusion": "The target requires the equivalence at every admissible pair of indices, retaining all Fibonacci brackets and the original lower bound.",
+      "definitions": "Mathlib Nat.fib uses the initial values zero and one and adds consecutive Fibonacci terms, consistent with Definition 4.1 at a=1 and Property 6.",
+      "dependencies": "Nat.fib supplies the Fibonacci convention from the paper. Natural subtraction k−1 is exact on k≥7, and all three vertex labels are positive.",
+      "hypotheses": "The three assumptions are k≥7, Fib(i)<k and k≤Fib(i+1), exactly the integer bound and half-open bracket of Proposition 4.4.",
+      "nonvacuity": "The Fibonacci sequence is unbounded and increasing beyond its initial repeated one, so every k≥7 admits a Fibonacci bracket. In particular k=7 is admissible.",
+      "quantifiers": "Both k and i are universally quantified natural numbers. Every index satisfying the Fibonacci bracket is included explicitly.",
+      "scope_and_credit": "This is the full index range in the five authors’ Proposition 4.4 on page 12, with the Fibonacci convention of Definitions 4.1 and Property 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predecessor index is positive at k=7. A Fibonacci boundary k=Fib(i+1) is covered and the comparison can involve the next distance layer.",
+      "clause": "both-directions",
+      "conclusion": "The Lean ↔ preserves both implications between the conjunction of adjacent degree inequalities and the conjunction of adjacent path-count inequalities.",
+      "definitions": "The paper’s non-repetitive chain compares the left neighbor to the center and the center to the right neighbor. The two comparisons are conjoined on each side.",
+      "dependencies": "The target uses the explicit graph, shortest-path cardinality, degree and Fibonacci definitions. Proposition 4.3 and its converse are unnecessary hypotheses.",
+      "hypotheses": "The source arc definition, infinite outdegree and shortest-path counts in each target’s own truncation have been fixed above. The only index assumptions are the original three bounds.",
+      "nonvacuity": "Each side has defined natural-valued counts on all admissible indices. The bracket 5<7≤8 provides an actual instance of the universal obligation.",
+      "quantifiers": "The biconditional is inside both universal quantifiers and under all three bounds. It applies to each valid pair k,i without a finite cutoff.",
+      "scope_and_credit": "The page 12 proof placeholder says (Conjectured) and the final list asks to prove Proposition 4.4. The original five authors receive credit and the fixed Trureturing result supplies the proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4dc3ef237c593f218d0f5862adc27801895361678de22333a7ef647d16f6b9c6",
+  "repository": "lean4human/L4H-20261210-201058-CFF7-KokJacoDirectedPathCount",
+  "reviewer_operation": "site-review-iS5Tm1jD7Rlc0KDx_YZT74wuPlHDsTdwbTWhOtQe2uo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the entire frozen original statement and assumptions with arXiv:1404.1714v1 pages 2, 6, 9–12. Proposition 4.4 and final open-problem item 2 specify the exact original open event. Definition 1.1 at a=1 gives the directed recursive endpoint, Definition 2.1 fixes induced truncation, Definition 4.3 fixes actual shortest-path cardinality, and Definition 4.1 at a=1 gives the Fibonacci convention. The Lean target retains all positive labels, natural indices, the lower bound and strict/inclusive bracket, both adjacent inequalities, and the iff. The two other explicit open questions concern independent graph invariants and are recorded separately. The two decoded publication languages agree on all formula occurrences and mathematical meaning. The pinned upstream result is credited separately from the five original proposers.",
+  "source_digest": "1c95fbd988655f93b24b9eba99d67f75885c26033e7810800cebcdc02faf5376",
+  "target_id": "proposition"
+}
